@@ -113,6 +113,14 @@ footer{padding:36px 0 110px;text-align:center;color:var(--mut);font-size:14.5px}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;justify-content:center;backdrop-filter:blur(8px)}
 .sticky .btn{min-height:48px;flex:1;max-width:320px}
 @media (min-width:821px){.sticky{display:none}footer{padding-bottom:40px}}
+.car{min-width:0}
+.car-tr{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px;scrollbar-width:none;padding:22px 14px 8px}
+.car-tr::-webkit-scrollbar{display:none}
+.car-tr .shot{flex:0 0 calc(50% - 8px);scroll-snap-align:start;margin:0}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+.car-b{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line,#E6DCF3);background:#fff;color:var(--p,#5D0390);font-size:24px;font-weight:900;cursor:pointer;line-height:1}
+.car-dots{display:flex;gap:7px}.car-dots i{width:8px;height:8px;border-radius:50%;background:#D9C8EC}.car-dots i.on{background:var(--o,#F7941D);width:22px;border-radius:5px}
+@media(max-width:560px){.car-tr .shot{flex-basis:78%}}
 </style>
 </head>
 <body>
@@ -193,14 +201,20 @@ footer{padding:36px 0 110px;text-align:center;color:var(--mut);font-size:14.5px}
 <h3>Luyện ngay trên <span class="ho">web thực hành</span></h3>
 <p>Ngay dưới mỗi video có nút <b>“Link Slide & Web thực hành”</b>. Học xong là bấm vào luyện luôn, không phải đi tìm.</p>
 <ul class="ul">
+<li>Chặng 0: video giáo viên bản xứ làm mẫu khẩu hình từng âm</li>
 <li>Ôn bài: từ → cụm từ → câu, bấm loa nghe giọng nữ hoặc nam</li>
 <li>Luyện nghe hội thoại, chỉnh tốc độ 0.5x – 2x</li>
 <li>Kiểm tra có chấm điểm, trò chơi ôn từ siêu tốc</li>
 </ul>
 </div>
-<div class="pair">
-<figure class="shot" style="margin:0"><span class="tag">Ôn bài</span><img src="img/6-web-on-bai.jpg" alt="Web thực hành Chặng 1 Lesson 1: ôn từ, cụm từ, câu có audio" loading="lazy" width="512" height="893"></figure>
-<figure class="shot" style="margin:0"><span class="tag">Bài tập & chữa</span><img src="img/6-web-cham-chua.jpg" alt="Web thực hành: sắp xếp câu Nice to meet you too, báo Chính xác" loading="lazy" width="512" height="893"></figure>
+<div class="car" aria-label="Ảnh web thực hành">
+<div class="car-tr">
+<figure class="shot"><span class="tag">Chặng 0 · Khẩu hình bản xứ</span><img src="img/6-web-chang0-khau-hinh.jpg" alt="Web thực hành Chặng 0: video giáo viên bản xứ làm mẫu khẩu hình từng âm IPA" loading="lazy" width="512" height="893"></figure>
+<figure class="shot"><span class="tag">Ôn bài</span><img src="img/6-web-on-bai.jpg" alt="Web thực hành Chặng 1 Lesson 1: ôn từ, cụm từ, câu có audio" loading="lazy" width="512" height="893"></figure>
+<figure class="shot"><span class="tag">Luyện nghe</span><img src="img/6-web-luyen-nghe.jpg" alt="Luyện nghe hội thoại, chỉnh tốc độ 0.5x đến 2x" loading="lazy" width="512" height="893"></figure>
+<figure class="shot"><span class="tag">Chấm điểm</span><img src="img/6-web-cham-chua.jpg" alt="Web thực hành: sắp xếp câu, báo Chính xác" loading="lazy" width="512" height="893"></figure>
+</div>
+<div class="car-nav"><button type="button" class="car-b" data-d="-1" aria-label="Ảnh trước">‹</button><span class="car-dots"><i class="on"></i><i></i><i></i><i></i></span><button type="button" class="car-b" data-d="1" aria-label="Ảnh sau">›</button></div>
 </div>
 </article>
 
@@ -266,5 +280,8 @@ footer{padding:36px 0 110px;text-align:center;color:var(--mut);font-size:14.5px}
 
 <footer>© Lucina English Class · E4B English For Busy-ers cùng Cô Lucy</footer>
 <div class="sticky"><a class="btn btn-g" href="https://e4b.lucinaenglishclass.com/#lam-test">Test miễn phí</a><a class="btn btn-o" href="https://e4b.lucinaenglishclass.com/#dang-ky">Đăng ký E4B</a></div>
+<script>(function(){document.querySelectorAll('.car').forEach(function(c){var t=c.querySelector('.car-tr'),d=c.querySelectorAll('.car-dots i');function idx(){var w=t.children[0].getBoundingClientRect().width+16;return Math.round(t.scrollLeft/w)}
+function upd(){var i=idx(),n=t.children.length,vis=Math.round(t.clientWidth/(t.children[0].getBoundingClientRect().width+16))||1;d.forEach(function(x,k){x.className=(k>=i&&k<i+vis)?'on':''})}
+t.addEventListener('scroll',function(){requestAnimationFrame(upd)});c.querySelectorAll('.car-b').forEach(function(b){b.onclick=function(){var w=t.children[0].getBoundingClientRect().width+16;t.scrollBy({left:w*(+b.dataset.d),behavior:'smooth'})}});upd()})})();</script>
 </body>
 </html>
