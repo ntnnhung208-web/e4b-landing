@@ -40,11 +40,12 @@ h3{font-size:clamp(22px,2.6vw,28px);font-weight:900}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:800;font-size:15.5px;color:var(--pd)}
 /* flow map */
-.map{margin-top:44px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative}
-.map::before{content:"";position:absolute;left:8%;right:8%;top:34px;height:4px;background:linear-gradient(90deg,var(--p),var(--o));border-radius:4px;z-index:0}
+.map{margin:44px auto 0;max-width:860px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative}
+.map::before{content:"";position:absolute;left:17%;right:17%;top:34px;height:4px;background:linear-gradient(90deg,var(--p),var(--o));border-radius:4px;z-index:0}
 .mp{position:relative;z-index:1;text-align:center;text-decoration:none}
 .mp b{display:flex;align-items:center;justify-content:center;width:68px;height:68px;margin:0 auto;border-radius:50%;background:#fff;border:4px solid var(--p);font-size:28px;box-shadow:0 8px 20px rgba(93,3,144,.15);transition:transform .15s}
-.mp:nth-child(n+4) b{border-color:var(--o)}
+.mp:nth-child(3) b{border-color:var(--o)}
+.mp b{width:84px;height:84px;font-size:36px}.mp em{font-size:18px}
 .mp:hover b{transform:scale(1.07)}
 .mp span{display:block;margin-top:10px;font-size:13px;font-weight:900;color:var(--od);letter-spacing:.06em}
 .mp em{display:block;font-style:normal;font-weight:800;font-size:15.5px;line-height:1.35;margin-top:2px;color:var(--ink)}
@@ -125,22 +126,19 @@ footer{padding:36px 0 110px;text-align:center;color:var(--mut);font-size:14.5px}
 <section class="hero"><div class="wrap">
 <p class="eb">Cách học E4B cùng Cô Lucy</p>
 <h1>Học E4B diễn ra <span class="hl">như thế nào?</span></h1>
-<p class="lead">Từ lúc vào lớp đến khi nói được: mọi thứ đi theo <b>6 bước rõ ràng</b>. Mỗi ngày bạn biết chính xác mình học gì, luyện gì và đang ở đâu trên lộ trình.</p>
+<p class="lead">Chỉ <b>3 bước</b> mỗi ngày: xem Cô dạy, luyện ngay, được Cô chữa. Khoảng 15–20 phút là xong một bài.</p>
 <div class="chips">
 <span class="chip">⏱️ 15–20 phút mỗi bài</span>
 <span class="chip">📱 Học trên điện thoại hoặc máy tính</span>
 <span class="chip">✍️ Web thực hành có chấm chữa</span>
 <span class="chip">💬 Nhóm Zalo hỗ trợ trọn đời</span>
 </div>
-<nav class="map" aria-label="6 bước học E4B">
-<a class="mp" href="#b1"><b>🏫</b><span>BƯỚC 1</span><em>Vào lớp học E4B</em></a>
-<a class="mp" href="#b2"><b>🗺️</b><span>BƯỚC 2</span><em>Mở chặng của bạn</em></a>
-<a class="mp" href="#b3"><b>📚</b><span>BƯỚC 3</span><em>Học bài theo thứ tự</em></a>
-<a class="mp" href="#b4"><b>👩‍🏫</b><span>BƯỚC 4</span><em>Cô Lucy dạy từng câu</em></a>
-<a class="mp" href="#b5"><b>💻</b><span>BƯỚC 5</span><em>Luyện trên web thực hành</em></a>
-<a class="mp" href="#b6"><b>📈</b><span>BƯỚC 6</span><em>Hoàn thành, lên chặng</em></a>
+<nav class="map" aria-label="3 bước học E4B">
+<a class="mp" href="#b1"><b>👩‍🏫</b><span>BƯỚC 1</span><em>Xem Cô Lucy dạy</em></a>
+<a class="mp" href="#b2"><b>💻</b><span>BƯỚC 2</span><em>Luyện trên web thực hành</em></a>
+<a class="mp" href="#b3"><b>💬</b><span>BƯỚC 3</span><em>Cô chữa bài, lên chặng</em></a>
 </nav>
-<figure class="jv"><video src="../media/hanh-trinh-e4b.mp4?v=2" poster="img/hanh-trinh-poster.jpg" controls playsinline preload="metadata" aria-label="Video hành trình học E4B: 6 bước"></video><figcaption>▶ Xem cả hành trình trong 80 giây</figcaption></figure>
+<figure class="jv"><video src="../media/e4b-gioi-thieu.mp4?v=1" poster="img/gioi-thieu-poster.jpg" controls playsinline preload="metadata" aria-label="Video giới thiệu khóa E4B"></video><figcaption>▶ Xem khóa E4B trong 70 giây</figcaption></figure>
 </div></section>
 
 <section class="sec" style="padding-top:40px"><div class="wrap">
@@ -148,131 +146,56 @@ footer{padding:36px 0 110px;text-align:center;color:var(--mut);font-size:14.5px}
 <article class="st" id="b1">
 <div class="st-tx">
 <div class="num"><i>1</i>BƯỚC 1</div>
-<h3>Vào lớp học E4B: <span class="hl">cả lộ trình nằm trên 1 màn hình</span></h3>
-<p>Sau khi đăng ký, bạn được thêm vào lớp học E4B trên hệ thống học online. Mở ra là thấy toàn bộ lộ trình, mỗi khóa có thanh tiến độ riêng.</p>
+<h3>Xem <span class="hl">Cô Lucy dạy</span> từng câu, từng âm</h3>
 <ul class="ul">
-<li>Pre-A1: xây lại nền từ đầu (bảng chữ cái, số đếm, đại từ…)</li>
-<li>Chặng 0 → Chặng 4: từ phát âm đến nói thuyết phục, A0 → B2</li>
-<li>Thanh % cho biết bạn đã đi được bao xa ở từng chặng</li>
-</ul>
-</div>
-<figure class="shot" style="margin:0"><span class="tag">Màn hình lớp học</span><img src="img/1-lop-hoc.jpg" alt="Màn hình lớp học E4B với Pre-A1 và Chặng 0 đến Chặng 4, mỗi khóa có thanh tiến độ" loading="lazy" width="1200" height="674"></figure>
-</article>
-
-<article class="st rev" id="b2">
-<div class="st-tx">
-<div class="num"><i>2</i>BƯỚC 2</div>
-<h3>Mở chặng: <span class="hl">đọc chào mừng & lấy tài liệu</span></h3>
-<p>Mỗi chặng mở đầu bằng 2 mục để bạn bắt đầu đúng cách, trước khi vào bài đầu tiên.</p>
-<ul class="ul">
-<li><b>Welcome:</b> video Cô Lucy giới thiệu chặng, mục tiêu và cách học</li>
-<li><b>Tổng hợp tài liệu & web thực hành:</b> tất cả link của chặng ở một chỗ</li>
-<li>Bên trái là danh sách bài, học xong bài nào có dấu ✓ xanh bài đó</li>
-</ul>
-</div>
-<figure class="shot" style="margin:0"><span class="tag">Trang chào mừng chặng</span><img src="img/2-chao-mung.jpg" alt="Trang chào mừng Chặng 0 với danh sách bài học có dấu tích hoàn thành" loading="lazy" width="1200" height="671"></figure>
-</article>
-
-<article class="st" id="b3">
-<div class="st-tx">
-<div class="num"><i>3</i>BƯỚC 3</div>
-<h3>Học bài theo thứ tự: <span class="hl">mỗi bài 3 phần</span></h3>
-<p>Bài học được chia nhỏ để bạn học vừa sức và biết chính xác đang luyện kỹ năng gì. Từ Chặng 1, mỗi bài gồm:</p>
-<div class="trio">
-<div><b>🧩</b><strong>01 · Từ – Cụm từ – Đặt câu</strong><small>Học từ, ghép thành cụm, nói thành câu</small></div>
-<div><b>⚡</b><strong>02 · Luyện câu phản xạ</strong><small>Nghe câu hỏi, trả lời ngay, không dịch trong đầu</small></div>
-<div><b>🎧</b><strong>03 · Luyện nghe</strong><small>Nghe hiểu chủ đề vừa học ở tốc độ thật</small></div>
-</div>
-<p class="note">Chặng 0 tập trung phát âm: tổng quan IPA, nguyên âm, lỗi sai hay gặp, trọng âm và nghe chủ động.</p>
-</div>
-<div class="pair">
-<figure class="shot" style="margin:0"><span class="tag">Chặng 1</span><img src="img/4-cau-truc-bai.jpg" alt="Danh sách bài Chặng 1: mỗi Lesson gồm Từ - Cụm từ - Đặt câu, Luyện câu phản xạ, Luyện nghe" loading="lazy" width="900" height="900"></figure>
-<figure class="shot" style="margin:0;align-self:center"><span class="tag">Chặng 0</span><img src="img/3-bai-hoc.jpg" alt="Bài học Chặng 0: Nguyên âm, có video Cô Lucy giảng kèm slide" loading="lazy" width="1200" height="664"></figure>
-</div>
-</article>
-
-<article class="st rev" id="b4">
-<div class="st-tx">
-<div class="num"><i>4</i>BƯỚC 4</div>
-<h3>Xem Cô Lucy dạy: <span class="hl">từng câu, từng âm</span></h3>
-<p>Cô đi từ câu tiếng Việt bạn muốn nói, sang câu tiếng Anh tự nhiên, chỉ rõ chỗ nhấn, chỗ nối âm, rồi để bạn nói theo.</p>
-<ul class="ul">
-<li>Câu mẫu dùng được ngay trong đời sống và công việc</li>
-<li>Slide rõ ràng, phần quan trọng được khoanh và tô màu</li>
-<li>Xem lại bao nhiêu lần cũng được, video xem vô thời hạn</li>
+<li>Mỗi bài ngắn, đi từ câu tiếng Việt sang câu tiếng Anh tự nhiên</li>
+<li>Lộ trình A0 → B2 nằm gọn trên 1 màn hình, có thanh tiến độ</li>
+<li>Học trên điện thoại hay máy tính, xem lại không giới hạn</li>
 </ul>
 </div>
 <figure class="vc" style="margin:0;padding:10px"><video src="../media/vd-co-day.mp4" poster="../assets/vd-co-day-poster.jpg" controls playsinline preload="none" aria-label="Ví dụ Cô Lucy dạy 1 câu Chặng 1"></video><figcaption><b>▶ Ví dụ: Cô dạy 1 câu Chặng 1</b><span>“Chào bạn, mình là Lan. Rất vui được gặp bạn.” → “Hi, I'm Lan. Nice to meet you.”</span></figcaption></figure>
 </article>
 
-<article class="st" id="b5">
+<article class="st rev" id="b2">
 <div class="st-tx">
-<div class="num"><i>5</i>BƯỚC 5</div>
+<div class="num"><i>2</i>BƯỚC 2</div>
 <h3>Luyện ngay trên <span class="ho">web thực hành</span></h3>
-<p>Ngay dưới mỗi video có nút <b>“Link Slide & Web thực hành”</b>. Học xong là bấm vào luyện luôn, không phải đi tìm.</p>
 <ul class="ul">
-<li>Ôn bài: từ → cụm từ → câu, bấm loa nghe giọng nữ hoặc nam</li>
-<li>Luyện nghe hội thoại, chỉnh tốc độ 0.5x – 2x</li>
-<li>Kiểm tra có chấm điểm, trò chơi ôn từ siêu tốc</li>
+<li>Nghe, chọn đáp án, sắp xếp câu, luyện nói</li>
+<li>Chấm điểm ngay: đúng sai ở đâu, biết liền</li>
+<li>Bấm từ bài học sang luyện luôn, không phải đi tìm</li>
 </ul>
 </div>
 <div class="pair">
-<figure class="shot" style="margin:0"><span class="tag">Ôn bài</span><img src="img/6-web-on-bai.jpg" alt="Web thực hành Chặng 1 Lesson 1: ôn từ, cụm từ, câu có audio" loading="lazy" width="512" height="893"></figure>
-<figure class="shot" style="margin:0"><span class="tag">Bài tập & chữa</span><img src="img/6-web-cham-chua.jpg" alt="Web thực hành: sắp xếp câu Nice to meet you too, báo Chính xác" loading="lazy" width="512" height="893"></figure>
+<figure class="shot" style="margin:0"><span class="tag">Ôn bài</span><img src="img/6-web-on-bai.jpg" alt="Web thực hành: ôn từ, cụm từ, câu có audio" loading="lazy" width="512" height="893"></figure>
+<figure class="shot" style="margin:0"><span class="tag">Chấm điểm</span><img src="img/6-web-cham-chua.jpg" alt="Web thực hành: sắp xếp câu, báo Chính xác" loading="lazy" width="512" height="893"></figure>
 </div>
 </article>
 
-<article class="st rev" id="b6">
+<article class="st" id="b3">
 <div class="st-tx">
-<div class="num"><i>6</i>BƯỚC 6</div>
-<h3>Hoàn thành bài, <span class="hl">lên chặng tiếp theo</span></h3>
-<p>Học xong bài nào, đánh dấu ✓ bài đó. Thanh tiến độ tăng dần, bạn luôn biết mình còn bao nhiêu bài.</p>
+<div class="num"><i>3</i>BƯỚC 3</div>
+<h3>Gửi bài nói, <span class="hl">Cô chữa</span> và lên chặng</h3>
 <ul class="ul">
-<li>Có bài ôn nhanh và bài kiểm tra giữa chặng</li>
-<li>Hoàn thành chặng: nhận chứng nhận, mở tiếp chặng sau</li>
-<li>Bận thì tạm dừng, rảnh học tiếp đúng chỗ đang dừng</li>
+<li>Nhóm Zalo trọn đời: gửi ghi âm, Cô chỉnh phát âm và chữa bài nói</li>
+<li>Xong chặng: kiểm tra, nhận chứng nhận, mở chặng tiếp theo</li>
+<li>Từ Chặng 2: tặng tài liệu tiếng Anh theo đúng nghề của bạn</li>
 </ul>
 </div>
-<figure class="shot" style="margin:0"><span class="tag">Tiến độ của bạn</span><img src="img/7-tien-do.jpg" alt="Danh sách bài có dấu tích xanh và thanh tiến độ 50%" loading="lazy" width="1200" height="664"></figure>
+<figure class="shot" style="margin:0"><span class="tag">Tiến độ của bạn</span><img src="img/7-tien-do.jpg" alt="Danh sách bài có dấu tích xanh và thanh tiến độ" loading="lazy" width="1200" height="664"></figure>
 </article>
 
 </div></section>
 
-<section class="sec lav"><div class="wrap">
-<p class="eb">Một buổi học mẫu</p>
-<h2>Chỉ khoảng <span class="hl">20 phút</span> mỗi ngày</h2>
-<p style="color:var(--mut);max-width:680px;margin:14px 0 0">Gợi ý nhịp học cho người bận rộn: tranh thủ giờ nghỉ trưa hoặc buổi tối là đủ.</p>
-<div class="day">
-<div class="dc"><span class="t">~5 phút</span><h4>🧩 Xem Cô dạy từ & câu</h4><p>Nghe Cô giảng, dừng lại nói theo từng câu.</p></div>
-<div class="dc"><span class="t">~5 phút</span><h4>⚡ Luyện phản xạ</h4><p>Trả lời nhanh các câu hỏi, nói thành tiếng.</p></div>
-<div class="dc"><span class="t">~5 phút</span><h4>🎧 Luyện nghe</h4><p>Nghe hiểu chủ đề vừa học ở tốc độ thật.</p></div>
-<div class="dc"><span class="t">~5 phút</span><h4>💻 Web thực hành</h4><p>Làm bài, xem chấm chữa, đánh dấu ✓ hoàn thành.</p></div>
-</div>
-</div></section>
 
-<section class="sec"><div class="wrap">
-<p class="eb">Xem thử bên trong</p>
-<h2>3 video ngắn, <span class="hl">xem là hiểu ngay</span></h2>
-<div class="vg">
-<figure class="vc"><video src="../media/vd-he-thong.mp4" poster="../assets/vd-he-thong-poster.jpg" controls playsinline preload="none" aria-label="Ví dụ hệ thống học E4B"></video><figcaption><b>① Hệ thống học</b><span>Lớp học, các chặng, danh sách bài và tiến độ.</span></figcaption></figure>
-<figure class="vc"><video src="../media/vd-co-day.mp4" poster="../assets/vd-co-day-poster.jpg" controls playsinline preload="none" aria-label="Ví dụ Cô Lucy dạy 1 câu"></video><figcaption><b>② Cô Lucy dạy 1 câu</b><span>Ví dụ bài Chặng 1.</span></figcaption></figure>
-<figure class="vc"><video src="../media/vd-web-thuc-hanh.mp4" poster="../assets/vd-web-thuc-hanh-poster.jpg" controls playsinline preload="none" aria-label="Ví dụ vào web thực hành"></video><figcaption><b>③ Vào web thực hành</b><span>Từ bài học bấm sang slide & web thực hành.</span></figcaption></figure>
-</div>
-</div></section>
 
-<section class="sec lav"><div class="wrap">
-<p class="eb">Không học một mình</p>
-<h2>Vướng ở đâu, <span class="hl">có người đồng hành</span></h2>
-<div class="sup">
-<div class="sp"><b>💬</b><h4>Nhóm Zalo trọn đời</h4><p>Hỏi bài, gửi bài nói qua tin nhắn hoặc tin nhắn thoại, đội ngũ nhận xét và hướng dẫn cải thiện.</p></div>
-<div class="sp"><b>🗣️</b><h4>Chỉnh âm & chữa bài nói</h4><p>Gửi bài nói để được chỉnh phát âm và gợi ý cách nói tự nhiên hơn.</p></div>
-<div class="sp"><b>💼</b><h4>Tài liệu theo nghề từ Chặng 2</h4><p>Tặng bộ tài liệu tiếng Anh giao tiếp theo đúng ngành nghề bạn đang làm.</p></div>
-</div>
-</div></section>
+
+
+
 
 <section class="sec"><div class="wrap">
 <div class="cta">
-<h2>Sẵn sàng bắt đầu Bước 1?</h2>
+<h2>Bắt đầu ngay hôm nay?</h2>
 <p>Đăng ký trọn lộ trình E4B, hoặc làm bài test miễn phí 6 phút để biết nên bắt đầu từ chặng nào.</p>
 <div class="row">
 <a class="btn btn-o" href="https://e4b.lucinaenglishclass.com/#dang-ky">Đăng ký trọn lộ trình</a>
