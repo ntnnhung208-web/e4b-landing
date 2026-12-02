@@ -121,6 +121,8 @@ footer{padding:36px 0 110px;text-align:center;color:var(--mut);font-size:14.5px}
 .car-b{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line,#E6DCF3);background:#fff;color:var(--p,#5D0390);font-size:24px;font-weight:900;cursor:pointer;line-height:1}
 .car-dots{display:flex;gap:7px}.car-dots i{width:8px;height:8px;border-radius:50%;background:#D9C8EC}.car-dots i.on{background:var(--o,#F7941D);width:22px;border-radius:5px}
 @media(max-width:560px){.car-tr .shot{flex-basis:78%}}
+.car.one .car-tr .vc{flex:0 0 100%;scroll-snap-align:start;margin:0;padding:10px}
+.car.one .car-tr{padding:6px 2px 8px;scroll-padding:0}
 </style>
 </head>
 <body>
@@ -185,6 +187,7 @@ footer{padding:36px 0 110px;text-align:center;color:var(--mut);font-size:14.5px}
 <div class="st-tx">
 <div class="num"><i>3</i>BƯỚC 3</div>
 <h3>Xem Cô Lucy dạy: <span class="hl">từng câu, từng âm</span></h3>
+<p class="note" style="margin:0 0 10px">Xem thử 4 video Cô dạy mẫu: A1 → A2 → B1 → B2</p>
 <p>Cô đi từ câu tiếng Việt bạn muốn nói, sang câu tiếng Anh tự nhiên, chỉ rõ chỗ nhấn, chỗ nối âm, rồi để bạn nói theo.</p>
 <ul class="ul">
 <li>Câu mẫu dùng được ngay trong đời sống và công việc</li>
@@ -192,7 +195,15 @@ footer{padding:36px 0 110px;text-align:center;color:var(--mut);font-size:14.5px}
 <li>Xem lại bao nhiêu lần cũng được, video xem vô thời hạn</li>
 </ul>
 </div>
-<figure class="vc" style="margin:0;padding:10px"><video src="../media/vd-co-day.mp4" poster="../assets/vd-co-day-poster.jpg" controls playsinline preload="none" aria-label="Ví dụ Cô Lucy dạy 1 câu Chặng 1"></video><figcaption><b>▶ Ví dụ: Cô dạy 1 câu Chặng 1</b><span>“Chào bạn, mình là Lan. Rất vui được gặp bạn.” → “Hi, I'm Lan. Nice to meet you.”</span></figcaption></figure>
+<div class="car one" aria-label="Video Cô Lucy dạy mẫu từng chặng">
+<div class="car-tr">
+<figure class="vc"><video src="../media/vd-co-day.mp4" poster="../assets/vd-co-day-poster.jpg" controls playsinline preload="none" aria-label="Cô Lucy dạy mẫu Chặng 1 · A1"></video><figcaption><b>▶ Cô dạy mẫu Chặng 1 · A1</b><span>“Chào bạn, mình là Lan. Rất vui được gặp bạn.” → “Hi, I'm Lan. Nice to meet you.”</span></figcaption></figure>
+<figure class="vc"><video src="../media/vd-mau-a2.mp4" poster="../assets/vd-mau-a2-poster.jpg" controls playsinline preload="none" aria-label="Cô Lucy dạy mẫu Chặng 2 · A2"></video><figcaption><b>▶ Cô dạy mẫu Chặng 2 · A2</b><span>Từ chối lời mời mà không mất lòng: “Thanks for asking! I'd love to, but…”</span></figcaption></figure>
+<figure class="vc"><video src="../media/vd-mau-b1.mp4" poster="../assets/vd-mau-b1-poster.jpg" controls playsinline preload="none" aria-label="Cô Lucy dạy mẫu Chặng 3 · B1"></video><figcaption><b>▶ Cô dạy mẫu Chặng 3 · B1</b><span>Kể kinh nghiệm khi phỏng vấn theo phương pháp STAR</span></figcaption></figure>
+<figure class="vc"><video src="../media/vd-mau-b2.mp4" poster="../assets/vd-mau-b2-poster.jpg" controls playsinline preload="none" aria-label="Cô Lucy dạy mẫu Chặng 4 · B2"></video><figcaption><b>▶ Cô dạy mẫu Chặng 4 · B2</b><span>Nói nhiều hơn, hay hơn, thuyết phục hơn</span></figcaption></figure>
+</div>
+<div class="car-nav"><button type="button" class="car-b" data-d="-1" aria-label="Video trước">‹</button><span class="car-dots"><i class="on"></i><i></i><i></i><i></i></span><button type="button" class="car-b" data-d="1" aria-label="Video sau">›</button></div>
+</div>
 </article>
 
 <article class="st rev" id="b4">
@@ -282,6 +293,6 @@ footer{padding:36px 0 110px;text-align:center;color:var(--mut);font-size:14.5px}
 <div class="sticky"><a class="btn btn-g" href="https://e4b.lucinaenglishclass.com/#lam-test">Test miễn phí</a><a class="btn btn-o" href="https://e4b.lucinaenglishclass.com/#dang-ky">Đăng ký E4B</a></div>
 <script>(function(){document.querySelectorAll('.car').forEach(function(c){var t=c.querySelector('.car-tr'),d=c.querySelectorAll('.car-dots i');function idx(){var w=t.children[0].getBoundingClientRect().width+16;return Math.round(t.scrollLeft/w)}
 function upd(){var i=idx(),n=t.children.length,vis=Math.round(t.clientWidth/(t.children[0].getBoundingClientRect().width+16))||1;d.forEach(function(x,k){x.className=(k>=i&&k<i+vis)?'on':''})}
-t.addEventListener('scroll',function(){requestAnimationFrame(upd)});c.querySelectorAll('.car-b').forEach(function(b){b.onclick=function(){var w=t.children[0].getBoundingClientRect().width+16;t.scrollBy({left:w*(+b.dataset.d),behavior:'smooth'})}});upd()})})();</script>
+t.addEventListener('scroll',function(){requestAnimationFrame(upd)});c.querySelectorAll('.car-b').forEach(function(b){b.onclick=function(){var w=t.children[0].getBoundingClientRect().width+16;c.querySelectorAll('video').forEach(function(v){v.pause()});t.scrollBy({left:w*(+b.dataset.d),behavior:'smooth'})}});upd()})})();</script>
 </body>
 </html>
