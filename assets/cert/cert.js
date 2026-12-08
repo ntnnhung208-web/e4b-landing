@@ -39,7 +39,7 @@ async function draw(cv,o){
   x.fillStyle=MU;x.font='400 34px "Be Vietnam Pro"';x.fillText('Chứng nhận hoàn thành · Lucina English Class',W/2,380);
   // tên
   x.fillStyle=MU;x.font='400 34px "Be Vietnam Pro"';x.fillText('Trao cho học viên',W/2,480);
-  const nm=o.name||'Tên học viên';fit(x,nm,'italic 700 #px "Playfair Display"',1500,112);x.fillStyle=INK;x.fillText(nm,W/2,610);
+  const nm=(o.name||'Tên học viên').trim().replace(/\s+/g,' ').split(' ').map(w=>w.charAt(0).toLocaleUpperCase('vi')+w.slice(1).toLocaleLowerCase('vi')).join(' ');fit(x,nm,'italic 700 #px "Playfair Display"',1500,112);x.fillStyle=INK;x.fillText(nm,W/2,610);
   x.strokeStyle=OR;x.lineWidth=3;x.beginPath();x.moveTo(W/2-520,650);x.lineTo(W/2+520,650);x.stroke();
   // nội dung
   x.fillStyle=MU;x.font='400 34px "Be Vietnam Pro"';x.fillText('đã hoàn thành xuất sắc bài kiểm tra cuối chặng',W/2,730);
@@ -52,7 +52,7 @@ async function draw(cv,o){
   x.strokeStyle='#fff';x.lineWidth=6;x.beginPath();x.arc(bx,by,92,0,Math.PI*2);x.stroke();
   x.fillStyle='#fff';x.font='700 64px "Be Vietnam Pro"';x.fillText(o.pct+'%',bx,by+14);x.font='600 22px "Be Vietnam Pro"';x.fillText('ĐIỂM TEST',bx,by+52);
   // ngày & mã
-  const d=o.date||new Date().toISOString().slice(0,10);const [yy,mm,dd]=d.split('-');
+  const _t=new Date(),_p=n=>String(n).padStart(2,'0');const d=o.date||(_t.getFullYear()+'-'+_p(_t.getMonth()+1)+'-'+_p(_t.getDate()));const [yy,mm,dd]=d.split('-');
   x.textAlign='left';x.fillStyle=MU;x.font='400 26px "Be Vietnam Pro"';x.fillText('Ngày cấp',190,1080);
   x.fillStyle=INK;x.font='700 36px "Be Vietnam Pro"';x.fillText(dd+'/'+mm+'/'+yy,190,1130);
   x.fillStyle=MU;x.font='400 24px "Be Vietnam Pro"';x.fillText('Mã chứng nhận: '+(o.id||certId(o.code,nm,d)),190,1180);

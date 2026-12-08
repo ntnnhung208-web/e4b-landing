@@ -63,8 +63,8 @@ let name=st.get('e4b-c0-name',''),qs=[],qi=0,score=0,log=[];
 function intro(){const best=st.get('e4b-c0-best',null);
  $('#app').innerHTML=`<h1>Test cuối Chặng 0</h1><p class="sub">Kiểm tra toàn bộ Chặng 0: nguyên âm, phụ âm, trọng âm, nối âm, ngắt nghỉ, ngữ điệu và nghe chép. Đạt từ <b>${PASS}%</b> trở lên, bạn nhận ngay <b>certificate hoàn thành Chặng 0</b> từ LEC.</p>
  <div class="facts"><div><b>${Q.length}</b><span>câu hỏi</span></div><div><b>${PASS}%</b><span>để nhận certificate</span></div><div><b>${best?best+'%':'—'}</b><span>điểm cao nhất</span></div></div>
- <label for="nm">Họ và tên đầy đủ (in trên certificate)</label><input class="inp" id="nm" placeholder="VD: Nguyễn Thu Hà" maxlength="40" value="${esc(name)}" autocomplete="name">
- <p class="hint">Viết đúng họ tên có dấu, vì tên này sẽ in lên certificate của bạn.</p><p class="err" id="er"></p>
+ <label for="nm">Ghi chính xác họ tên thật của bạn (in trên certificate, không đổi được sau khi bắt đầu)</label><input class="inp" id="nm" placeholder="VD: Nguyễn Thu Hà" maxlength="40" value="${esc(name)}" autocomplete="name" ${name?'readonly style="background:#F3ECFA"':''}>
+ <p class="hint">Viết đủ họ tên có dấu. Tên này in lên certificate và không sửa lại được.</p><p class="err" id="er"></p>
  <button class="btn or" id="go">Bắt đầu làm bài</button>`;
  const go=()=>{const n=$('#nm').value.trim().replace(/\s+/g,' ');if(n.split(' ').length<2||n.length<4){$('#er').textContent='Bạn nhập họ và tên đầy đủ (ít nhất 2 chữ) để bắt đầu nhé.';$('#nm').focus();return}
   name=n;st.set('e4b-c0-name',n);start()};
