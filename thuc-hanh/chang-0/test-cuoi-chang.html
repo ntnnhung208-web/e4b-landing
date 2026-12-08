@@ -1,0 +1,99 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test cuối chặng · E4B Chặng 0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#5D0390;--pu2:#7B2FB5;--or:#E8782C;--ink:#1E1430;--mu:#6B6380;--lav:#F3ECFA;--line:#E4D9F0;--ok:#1E9E5A;--okbg:#E6F5EC;--no:#D23A3A;--nobg:#FCEAEA;--bg:#F7F3FB;--card:#fff;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#fff 0%,#F7F0FE 55%,#FFF1E6 100%) fixed;color:var(--ink);font-family:"Be Vietnam Pro",Arial,sans-serif;padding:18px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}.top img{width:52px;height:52px;border-radius:50%}
+.top b{color:var(--pu);font-size:15px;line-height:1.3}.top small{display:block;color:var(--mu);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 6px 24px rgba(93,3,144,.08)}
+h1{margin:0 0 6px;color:var(--pu);font-size:28px;line-height:1.2}
+.sub{color:var(--mu);margin:0 0 18px;line-height:1.55}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}
+.facts div{background:var(--lav);border-radius:14px;padding:12px;text-align:center}.facts b{display:block;font-size:22px;color:var(--pu)}.facts span{font-size:13px;color:var(--mu)}
+label{display:block;font-weight:700;margin-bottom:8px}
+.inp{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;font-size:18px;font-weight:600}
+.inp:focus{outline:none;border-color:var(--or)}
+.hint{font-size:13px;color:var(--mu);margin:8px 0 18px}
+.err{color:var(--no);font-size:14px;margin:-10px 0 14px;min-height:1em}
+.btn{border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:16px;background:var(--pu);color:#fff;cursor:pointer}
+.btn.or{background:var(--or)}.btn.gh{background:var(--lav);color:var(--pu)}
+.btn:disabled{opacity:.45;cursor:default}
+.seg{display:inline-flex;background:var(--lav);border-radius:99px;padding:3px;margin-left:auto}.seg button{border:0;background:none;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700;color:var(--pu);cursor:pointer}.seg button[aria-pressed=true]{background:var(--pu);color:#fff}
+.qh{display:flex;align-items:center;gap:12px;margin-bottom:14px}.bar{flex:1;height:8px;background:var(--lav);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or);transition:width .3s}
+.qn{font-weight:700;color:var(--mu);font-size:14px}
+.ql{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--or);text-transform:uppercase}
+.qq{font-size:21px;font-weight:700;margin:6px 0 16px;line-height:1.4}.qq .t{color:var(--pu)}
+.play{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--or);color:#fff;border-radius:99px;padding:12px 20px;font-weight:800;cursor:pointer;margin-bottom:16px}
+.opts{display:grid;gap:10px}.opts.two{grid-template-columns:1fr 1fr}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;font-size:19px;font-weight:700;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pu2)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--no);background:var(--nobg)}
+.syl{display:flex;gap:10px;flex-wrap:wrap}.syl .opt{text-align:center;min-width:110px;text-transform:lowercase}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;line-height:1.5}.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}.fb b{display:block;margin-bottom:2px}
+.next{margin-top:16px;display:flex;justify-content:flex-end}
+.res{text-align:center}.big{font-size:64px;font-weight:800;color:var(--pu);line-height:1}.big small{font-size:24px;color:var(--mu)}
+.certbox{border-radius:18px;padding:18px;margin:18px 0;display:flex;flex-direction:column;gap:8px;align-items:center}
+.certbox.ok{background:#FFF4EA;border:2px solid var(--or)}.certbox.ok b{color:var(--or);font-size:19px}
+.certbox.no{background:var(--lav);border:2px dashed #CDB6E8}.certbox.no b{color:var(--pu);font-size:19px}
+.certbox span{color:var(--mu)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+ol.mark{padding-left:22px;margin:0}ol.mark li{margin:8px 0;line-height:1.45}ol.mark li.no s{color:var(--no)}ol.mark .k{font-weight:700}
+.foot{text-align:center;color:var(--mu);font-size:13px;margin-top:20px}.foot a{color:inherit}
+@media (max-width:520px){.facts{grid-template-columns:1fr 1fr 1fr}.facts b{font-size:18px}h1{font-size:23px}.qq{font-size:18px}.opt{font-size:17px}.opts.two{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="top"><img src="/assets/cert/e4b-round.png" alt="E4B"><b>E4B · CHẶNG 0 · KHỞI ĐỘNG<small>Test cuối chặng · Cô Lucy</small></b>
+<div class="seg" role="group" aria-label="Giọng đọc"><button data-v="f" aria-pressed="true">Giọng nữ</button><button data-v="m" aria-pressed="false">Giọng nam</button></div></div>
+<div class="card" id="app"></div>
+<p class="foot"><a href="./">‹ Về Chặng 0</a> · Lucina English Class</p>
+</div>
+<script src="/assets/cert/cert.js"></script>
+<script>
+const Q=[{"type": "listen", "audio": "w-cut", "q": "Nghe và chọn từ bạn nghe được", "opts": ["cut", "cart"], "a": 0, "ex": "cut /kʌt/ có âm /ʌ/ ngắn như \"â\". cart /kɑːt/ có âm /ɑː/ kéo dài.", "L": "Bài 1 · IPA & Trọng âm"}, {"type": "listen", "audio": "w-bad", "q": "Nghe và chọn từ bạn nghe được", "opts": ["bed", "bad"], "a": 1, "ex": "bad /bæd/ có âm /æ/: hạ hàm, mở miệng rộng. bed /bed/ mở miệng vừa.", "L": "Bài 1 · IPA & Trọng âm"}, {"type": "listen", "audio": "w-fool", "q": "Nghe và chọn từ bạn nghe được", "opts": ["full", "fool"], "a": 1, "ex": "fool /fuːl/ có âm /uː/ dài, môi chu tròn. full /fʊl/ có âm /ʊ/ ngắn.", "L": "Bài 1 · IPA & Trọng âm"}, {"type": "choice", "q": "Phiên âm đúng của từ <span class=\"t\">door</span> là:", "opts": ["/dɔː/", "/dɒ/", "/duː/"], "a": 0, "ex": "door có âm /ɔː/: lưỡi lùi sau, môi tròn, kéo dài.", "L": "Bài 1 · IPA & Trọng âm"}, {"type": "choice", "q": "Trong câu <span class=\"t\">Hi, my name is Lan</span>, từ nào được đọc lướt?", "opts": ["name", "is", "Lan"], "a": 1, "ex": "is là động từ to be, đọc lướt nhẹ. name và Lan được nhấn.", "L": "Bài 1 · IPA & Trọng âm"}, {"type": "choice", "ext": 1, "q": "Từ nào có âm /æ/?", "opts": ["hat", "hot", "heart"], "a": 0, "ex": "hat /hæt/ (cái mũ). hot có /ɒ/, heart có /ɑː/.", "L": "Bài 1 · IPA & Trọng âm"}, {"type": "stress", "w": "begin", "syl": ["be", "gin"], "a": 1, "ex": "Động từ 2 âm tiết → nhấn âm sau: beGIN.", "L": "Bài 1 · IPA & Trọng âm"}, {"type": "stress", "w": "helpful", "syl": ["help", "ful"], "a": 0, "ex": "Thêm đuôi -ful, trọng âm giữ nguyên như help: HELPful.", "L": "Bài 1 · IPA & Trọng âm"}, {"type": "stress", "w": "teacher", "syl": ["tea", "cher"], "a": 0, "ex": "Danh từ 2 âm tiết → nhấn âm đầu: TEAcher.", "L": "Bài 1 · IPA & Trọng âm"}, {"type": "dict", "ext": 1, "audio": "x-i-live-in-a-big-city", "ans": "I live in a big city.", "ex": "city nhấn âm đầu: CIty (đuôi -ty).", "L": "Bài 1 · IPA & Trọng âm"}, {"type": "listen", "audio": "w-boy", "q": "Nghe và chọn từ bạn nghe được", "opts": ["boy", "buy"], "a": 0, "ex": "boy /bɔɪ/ bắt đầu bằng môi tròn /ɔː/. buy /baɪ/ bắt đầu bằng /a/ mở to miệng.", "L": "Bài 2 · Nguyên âm đôi & Nối âm"}, {"type": "listen", "audio": "w-now", "q": "Nghe và chọn từ bạn nghe được", "opts": ["now", "no"], "a": 0, "ex": "now /naʊ/ có âm /aʊ/: mở to miệng rồi chu môi. no /nəʊ/ có âm /əʊ/.", "L": "Bài 2 · Nguyên âm đôi & Nối âm"}, {"type": "choice", "q": "Đọc <span class=\"t\">name</span> thành \"nem\" là sai vì:", "opts": ["Thiếu phần lướt sang /ɪ/", "Thiếu âm /n/ cuối", "Sai trọng âm"], "a": 0, "ex": "Nguyên âm đôi /eɪ/ phải lướt từ /e/ sang /ɪ/: name /neɪm/.", "L": "Bài 2 · Nguyên âm đôi & Nối âm"}, {"type": "choice", "audio": "x-come-in-please", "q": "<span class=\"t\">come in</span> được đọc liền thành:", "opts": ["\"co-min\"", "\"come / in\"", "\"co-me-in\""], "a": 0, "ex": "Phụ âm cuối /m/ nối sang nguyên âm đầu của in: co-min.", "L": "Bài 2 · Nguyên âm đôi & Nối âm"}, {"type": "choice", "ext": 1, "audio": "x-a-black-cat", "q": "<span class=\"t\">black cat</span> được đọc:", "opts": ["\"bla-cat\" (âm /k/ đọc một lần)", "\"black / cat\" (ngắt rời)", "\"bla-ca\""], "a": 0, "ex": "Hai âm /k/ đứng cạnh nhau chỉ đọc một lần.", "L": "Bài 2 · Nguyên âm đôi & Nối âm"}, {"type": "choice", "q": "Từ nào có âm /aɪ/?", "opts": ["time", "name", "home"], "a": 0, "ex": "time /taɪm/. name có /eɪ/, home có /əʊ/.", "L": "Bài 2 · Nguyên âm đôi & Nối âm"}, {"type": "choice", "q": "Nguyên âm đôi nào kết thúc ở /ə/?", "opts": ["/ɪə/", "/aɪ/", "/aʊ/"], "a": 0, "ex": "/ɪə/, /eə/, /ʊə/ kết thúc ở /ə/. /aɪ/ kết thúc ở /ɪ/, /aʊ/ kết thúc ở /ʊ/.", "L": "Bài 2 · Nguyên âm đôi & Nối âm"}, {"type": "listen", "audio": "w-van", "q": "Nghe và chọn từ bạn nghe được", "opts": ["fan", "van"], "a": 1, "ex": "van /væn/ có /v/ hữu thanh, cổ rung. fan /fæn/ có /f/ vô thanh, chỉ thổi hơi.", "L": "Bài 3 · Phụ âm & Ngắt nghỉ"}, {"type": "listen", "audio": "w-zoo", "q": "Nghe và chọn từ bạn nghe được", "opts": ["Sue", "zoo"], "a": 1, "ex": "zoo /zuː/ có /z/ rung như ong kêu. Sue /suː/ có /s/ chỉ xì hơi.", "L": "Bài 3 · Phụ âm & Ngắt nghỉ"}, {"type": "choice", "ext": 1, "audio": "x-my-sister-is-a-nurse-and-she-lives-in-hanoi", "q": "Ngắt đúng chỗ:", "opts": ["My sister is a nurse / and she lives in Hanoi.", "My sister / is a nurse and she lives / in Hanoi.", "My / sister is a nurse and she lives in Hanoi."], "a": 0, "ex": "Ngắt trước and.", "L": "Bài 3 · Phụ âm & Ngắt nghỉ"}, {"type": "choice", "q": "Âm nào là <b>hữu thanh</b> (cổ rung)?", "opts": ["/b/", "/p/", "/f/"], "a": 0, "ex": "/b/ hữu thanh. /p/ và /f/ vô thanh, chỉ có hơi.", "L": "Bài 3 · Phụ âm & Ngắt nghỉ"}, {"type": "choice", "ext": 1, "q": "Không ngắt giữa cụm nào?", "opts": ["my best friend", "Hi, / my name", "tea / but"], "a": 0, "ex": "my best friend là một cụm danh từ, đọc liền.", "L": "Bài 3 · Phụ âm & Ngắt nghỉ"}, {"type": "choice", "q": "Câu nào ngắt <b>sai</b>?", "opts": ["I get up / at six and go / to work.", "I get up at six / and go to work.", "In the morning, / I drink coffee."], "a": 0, "ex": "Ngắt sai chỗ làm người nghe khó hiểu. Mỗi cụm phải là một ý.", "L": "Bài 3 · Phụ âm & Ngắt nghỉ"}, {"type": "choice", "q": "Đặt lưỡi giữa hai răng là khẩu hình của âm:", "opts": ["/θ/", "/s/", "/t/"], "a": 0, "ex": "/θ/ và /ð/ đặt lưỡi giữa hai răng, như think, this.", "L": "Bài 3 · Phụ âm & Ngắt nghỉ"}, {"type": "listen", "audio": "w-sing", "q": "Nghe và chọn từ bạn nghe được", "opts": ["sin", "sing"], "a": 1, "ex": "sing /sɪŋ/ kết thúc bằng /ŋ/: cuống lưỡi chạm vòm. sin /sɪn/ kết thúc bằng /n/.", "L": "Bài 4 · Phụ âm & Ngữ điệu"}, {"type": "listen", "audio": "w-yes", "q": "Nghe và chọn từ bạn nghe được", "opts": ["yes", "less"], "a": 0, "ex": "yes /jes/ bắt đầu bằng /j/: lưỡi nâng cao, lướt nhanh.", "L": "Bài 4 · Phụ âm & Ngữ điệu"}, {"type": "choice", "q": "Khẩu hình \"cong lưỡi, không chạm, môi hơi tròn\" là âm:", "opts": ["/r/", "/l/", "/w/"], "a": 0, "ex": "/r/ cong lưỡi nhưng không chạm vào đâu. /l/ thì lưỡi chạm lợi.", "L": "Bài 4 · Phụ âm & Ngữ điệu"}, {"type": "choice", "audio": "x-do-you-have-a-pen", "q": "<span class=\"t\">Do you have a pen?</span> cuối câu giọng:", "opts": ["Lên ↗", "Xuống ↘"], "a": 0, "ex": "Câu hỏi Yes/No → lên giọng.", "L": "Bài 4 · Phụ âm & Ngữ điệu"}, {"type": "choice", "ext": 1, "audio": "x-what-time-is-it", "q": "<span class=\"t\">What time is it?</span> cuối câu giọng:", "opts": ["Lên ↗", "Xuống ↘"], "a": 1, "ex": "Câu hỏi Wh- (What) → xuống giọng.", "L": "Bài 4 · Phụ âm & Ngữ điệu"}, {"type": "choice", "audio": "x-are-you-tired", "q": "<span class=\"t\">Are you tired?</span> cuối câu giọng:", "opts": ["Lên ↗", "Xuống ↘"], "a": 0, "ex": "Câu hỏi Yes/No → lên giọng.", "L": "Bài 4 · Phụ âm & Ngữ điệu"}];
+const PASS=90,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let voice=st.get('e4b-c0-voice','f');const au=new Audio();
+document.querySelectorAll('.seg button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===voice);b.onclick=()=>{voice=b.dataset.v;st.set('e4b-c0-voice',voice);document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+function play(k){if(!k)return;au.pause();au.src='a/'+k+'_'+voice+'.mp3';au.play().catch(()=>{})}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+let name=st.get('e4b-c0-name',''),qs=[],qi=0,score=0,log=[];
+function intro(){const best=st.get('e4b-c0-best',null);
+ $('#app').innerHTML=`<h1>Test cuối Chặng 0</h1><p class="sub">Kiểm tra toàn bộ Chặng 0: nguyên âm, phụ âm, trọng âm, nối âm, ngắt nghỉ, ngữ điệu và nghe chép. Đạt từ <b>${PASS}%</b> trở lên, bạn nhận ngay <b>certificate hoàn thành Chặng 0</b> từ LEC.</p>
+ <div class="facts"><div><b>${Q.length}</b><span>câu hỏi</span></div><div><b>${PASS}%</b><span>để nhận certificate</span></div><div><b>${best?best+'%':'—'}</b><span>điểm cao nhất</span></div></div>
+ <label for="nm">Họ và tên đầy đủ (in trên certificate)</label><input class="inp" id="nm" placeholder="VD: Nguyễn Thu Hà" maxlength="40" value="${esc(name)}" autocomplete="name">
+ <p class="hint">Viết đúng họ tên có dấu, vì tên này sẽ in lên certificate của bạn.</p><p class="err" id="er"></p>
+ <button class="btn or" id="go">Bắt đầu làm bài</button>`;
+ const go=()=>{const n=$('#nm').value.trim().replace(/\s+/g,' ');if(n.split(' ').length<2||n.length<4){$('#er').textContent='Bạn nhập họ và tên đầy đủ (ít nhất 2 chữ) để bắt đầu nhé.';$('#nm').focus();return}
+  name=n;st.set('e4b-c0-name',n);start()};
+ $('#go').onclick=go;$('#nm').onkeydown=e=>{if(e.key==='Enter')go()};}
+function start(){qs=shuf(Q);qi=0;score=0;log=[];show()}
+function show(){const q=qs[qi];const pct=Math.round(qi/qs.length*100);
+ let body='';
+ if(q.type==='listen'){body=`<p class="qq">${q.q}</p><button class="play" id="pl">▶ Nghe</button><div class="opts two">${shuf(q.opts.map((o,i)=>[o,i])).map(([o,i])=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`}
+ else if(q.type==='choice'){body=`<p class="qq">${q.q}</p>${q.audio?'<button class="play" id="pl">▶ Nghe</button>':''}<div class="opts">${shuf(q.opts.map((o,i)=>[o,i])).map(([o,i])=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`}
+ else if(q.type==='stress'){body=`<p class="qq">Từ <span class="t">${esc(q.w)}</span> nhấn trọng âm vào âm tiết nào?</p><div class="syl">${q.syl.map((s,i)=>`<button class="opt" data-i="${i}">${esc(s)}</button>`).join('')}</div>`}
+ else if(q.type==='dict'){body=`<p class="qq">Nghe và gõ lại câu bạn nghe được</p><button class="play" id="pl">▶ Nghe</button><input class="inp" id="ti" placeholder="Gõ câu tiếng Anh…" autocomplete="off"><div class="next"><button class="btn" id="ck">Kiểm tra</button></div>`}
+ $('#app').innerHTML=`<div class="qh"><div class="bar"><i style="width:${pct}%"></i></div><span class="qn">${qi+1} / ${qs.length}</span></div><div class="ql">${esc(q.L)}</div>${body}<div id="fb"></div>`;
+ if($('#pl')){$('#pl').onclick=()=>play(q.audio);setTimeout(()=>play(q.audio),250)}
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const ok=i===q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');judge(ok,q,(q.opts||q.syl)[i])});
+ if($('#ck')){const ck=()=>{const v=$('#ti').value;if(!v.trim())return;$('#ti').disabled=true;$('#ck').disabled=true;judge(norm(v)===norm(q.ans),q,v)};$('#ck').onclick=ck;$('#ti').onkeydown=e=>{if(e.key==='Enter')ck()};$('#ti').focus()}
+}
+function right(q){return q.type==='stress'?q.syl.map((s,i)=>i===q.a?s.toUpperCase():s).join('·'):q.type==='dict'?q.ans:q.opts[q.a]}
+function judge(ok,q,given){if(ok)score++;log.push({q,ok,given});
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Chính xác!':'Chưa đúng. Đáp án: '+esc(right(q))}</b>${q.ex?esc(q.ex).replace(/&lt;(\/?)(b|span[^&]*)&gt;/g,''):''}</div><div class="next"><button class="btn" id="nx">${qi+1<qs.length?'Câu tiếp ›':'Xem kết quả ›'}</button></div>`;
+ $('#nx').onclick=()=>{qi++;qi<qs.length?show():result()};$('#nx').focus({preventScroll:true})}
+function result(){const pct=Math.round(score/qs.length*100);const best=st.get('e4b-c0-best',0);if(pct>best)st.set('e4b-c0-best',pct);const pass=pct>=PASS;
+ const plain=h=>String(h).replace(/<[^>]+>/g,'');
+ $('#app').innerHTML=`<div class="res"><div class="big">${pct}<small>%</small></div><p class="sub" style="margin:8px 0 0">${esc(name)} · ${score}/${qs.length} câu đúng</p>
+ ${pass?`<div class="certbox ok"><b>🎓 Chúc mừng! Bạn đủ điều kiện nhận certificate</b><span>Bạn đã hoàn thành Chặng 0 cùng Cô Lucy.</span><button class="btn or" id="gc">Nhận certificate</button></div>`
+ :`<div class="certbox no"><b>Bạn ơi, hãy làm lại để nhận certificate từ LEC nhé!</b><span>Bạn đang đạt ${pct}%, cần từ ${PASS}% trở lên. Xem lại các câu sai bên dưới rồi thử lại, bạn làm được mà!</span></div>`}
+ <div class="acts"><button class="btn ${pass?'gh':''}" id="ag">Làm lại bài test</button></div></div>
+ <h3 style="color:var(--pu);margin:26px 0 8px">Chấm bài</h3><ol class="mark">${log.map(x=>`<li class="${x.ok?'ok':'no'}">${x.ok?'✓':'✗'} <span class="k">${esc(x.q.type==='stress'?'Trọng âm: '+x.q.w:x.q.type==='dict'?'Nghe chép':plain(x.q.q))}</span><br>${x.ok?esc(right(x.q)):'Bạn chọn: <s>'+esc(x.given||'—')+'</s> → Đáp án: <b>'+esc(right(x.q))+'</b>'}</li>`).join('')}</ol>`;
+ $('#ag').onclick=()=>{start();scrollTo({top:0})};
+ if(pass)$('#gc').onclick=()=>LEC_CERT.open({code:'C0',stage:'Chặng 0 · Khởi động',goal:'Đạt trình độ phát âm và nghe nền tảng: 44 âm IPA, trọng âm, nối âm, ngữ điệu',pct,name});
+ scrollTo({top:0})}
+intro();
+</script></body></html>
