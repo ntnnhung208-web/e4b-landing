@@ -84,7 +84,7 @@ function build(S,si){
   const html=`<div class="sc"><div class="hd"><span class="pill">${esc(S.k)}</span><span class="ttl">${esc(S.t)}</span><img class="logo" src="${D.logo}" alt="" onerror="this.remove()"></div>${body}</div><div class="ring" hidden><span class="lb"></span><span class="n"></span></div><div class="prog"></div>`;
   return {html,steps};
 }
-const SC=D.screens.map(build);
+const SC=D.screens.map(build);window.__SC=SC;
 /* tải trước toàn bộ ảnh của bài để chuyển màn không bị trễ */
 const PRE={};[...new Set(D.screens.map(S=>S.img).filter(Boolean))].forEach((k,i)=>{const im=new Image();im.decoding='async';if(i>3)im.loading='eager';im.src='img/'+k+'.jpg';PRE[k]=im;im.decode&&im.decode().catch(()=>{})});
 
@@ -97,7 +97,7 @@ function render(){stage.className='stage lay-'+(D.screens[si].lay||'x');stage.in
   if(D.static){k=SC[si].steps.length}
   for(let j=0;j<k;j++)apply(SC[si].steps[j],true);if(D.static)stage.querySelectorAll('.pend,.say.cur').forEach(x=>x.classList.remove('pend','cur'));requestAnimationFrame(fit)}
 function el(id){return id?document.getElementById(id):null}
-function fit(){const c=stage.querySelector('.col');if(!c)return;c.style.zoom=1;let z=1;for(let i=0;i<20&&c.scrollHeight>c.clientHeight+2&&z>0.45;i++){z-=0.03;c.style.zoom=z}}
+function fit(){const c=stage.querySelector('.col');if(!c)return;c.style.zoom=1;let z=1;const ov=()=>c.scrollHeight>c.clientHeight+2||c.scrollWidth>c.clientWidth+2;if(!ov()){const lay=D.screens[si].lay||'';const mx=/sec|hero/.test(lay)?1:1.5;while(z<mx){z=Math.round((z+0.05)*100)/100;c.style.zoom=z;if(ov()){z-=0.05;c.style.zoom=z;break}}return}for(let i=0;i<20&&ov()&&z>0.45;i++){z-=0.03;c.style.zoom=z}}
 function ring(kind,n){const r=stage.querySelector('.ring');if(!r)return;if(!kind){r.hidden=true;return}r.hidden=false;r.className='ring'+(kind==='echo'?' echo':'');r.querySelector('.lb').textContent=kind==='echo'?'BẠN NÓI LẠI':'ĐẾN LƯỢT BẠN';r.querySelector('.n').textContent=n;const lg=stage.querySelector('.logo');if(lg)lg.style.visibility='hidden'}
 function apply(st,silent){
   (st.on||[]).forEach(id=>{const e=el(id);if(e)e.classList.add('on')});
