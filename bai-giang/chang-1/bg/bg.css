@@ -446,3 +446,9 @@ ul.lst li{font-size:2.8cqw}
 .listen[data-say]:hover{border-color:#F07B1E}
 .listen .lplay{display:inline-grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:#F07B1E;color:#fff;font-size:.8em}
 .listen.playing .lplay{background:#5D0390}
+/* điện thoại: thanh điều khiển luôn hiện ở đáy màn hình */
+@media (max-width:760px){
+ .ctl{position:sticky;bottom:0;z-index:30;margin:10px -12px 0;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(247,243,251,.96);backdrop-filter:blur(6px);border-top:1px solid #E8DDF3;gap:8px}
+ .ctl .btn{font-size:15px;padding:10px 14px}
+ .ctl #fs{display:none}
+}
