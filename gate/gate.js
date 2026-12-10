@@ -28,7 +28,7 @@ function mark(email){let w=document.getElementById('e4bwm');if(w)w.remove();w=el
   for(let y=0;y<5;y++)for(let x=-1;x<3;x++){const d=document.createElement('div');d.textContent=email;d.style.left=(x*42+(y%2)*21+6)+'%';d.style.top=(y*21+6)+'%';w.appendChild(d)}document.body.appendChild(w)}
 function done(r){st.token=r.token||st.token;st.email=r.email;st.name=r.name;st.key=r.key;save();if(!keyP)setKey(r.key);mark(r.email);const g=document.getElementById('e4bg');if(g)g.remove();okRes(r)}
 function gate(msg){let g=document.getElementById('e4bg');if(g)g.remove();
-  g=el(`<div id="e4bg"><div class="bx"><div class="lg">E4B · Cô Lucy</div><h2>Đăng nhập để vào học</h2><p>Dùng đúng Gmail đã đăng ký khóa học</p>
+  g=el(`<div id="e4bg"><div class="bx"><div class="lg">Cô Lucy E4B</div><h2>Đăng nhập để vào học</h2><p>Dùng đúng Gmail đã đăng ký khóa học</p>
   ${GCID&&!/^__/.test(GCID)?'<div class="gbtn" id="gsi"></div><div class="or">hoặc nhận mã qua email</div>':''}
   <div id="s1"><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Gmail của bạn" value="${(st.email||window.E4B_EMAIL||'').replace(/"/g,'')}"><button class="go" id="sd">Gửi mã đăng nhập</button></div>
   <div id="s2" hidden><p>Mã 6 số đã gửi tới <b id="em2"></b></p><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Nhập mã 6 số"><button class="go" id="vf">Vào học</button><button class="lnk" id="bk">← Đổi email / gửi lại mã</button></div>
