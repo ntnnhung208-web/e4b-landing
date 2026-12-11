@@ -4,7 +4,7 @@ const API='https://script.google.com/macros/s/AKfycbwu697Zq4oI-LUrBcHaTrXGqubMJm
 let st={};try{st=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
 if(!st.device){st.device=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));save()}
-const ADM=['ntn.nhung208@gmail.com'];const call=o=>fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json());
+const AH=s=>{let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0}return x.toString(36)};const ADM=['trk6xi'];const call=o=>fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json());
 let okRes;const ready=new Promise(r=>okRes=r);let keyP=null;
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function setKey(k){keyP=crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt'])}
@@ -44,7 +44,7 @@ function gate(msg){let g=document.getElementById('e4bg');if(g)g.remove();
 function logout(){call({action:'logout',token:st.token}).catch(()=>{});delete st.token;delete st.key;save();location.reload()}
 function start(){const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
   if(st.token&&st.key){setKey(st.key);mark(st.email||'');okRes(st);
-    call({action:'check',token:st.token}).then(r=>{if(r.ok){st.key=r.key;save()}else if(ADM.includes((st.email||'').toLowerCase())){/* tài khoản quản trị: không giới hạn thiết bị */}else{delete st.token;delete st.key;st.msg=r.code==='kicked'?'Tài khoản vừa đăng nhập trên thiết bị khác (tối đa 2 điện thoại/iPad + 1 máy tính). Đăng nhập lại nhé.':r.code==='revoked'?'Tài khoản chưa được kích hoạt. Nhắn Zalo Cô Lucy nhé.':'Phiên đăng nhập đã hết hạn, đăng nhập lại nhé.';save();location.reload()}}).catch(()=>{})}
+    call({action:'check',token:st.token}).then(r=>{if(r.ok){st.key=r.key;save()}else if(ADM.includes(AH((st.email||'').toLowerCase()))){}else{delete st.token;delete st.key;st.msg=r.code==='kicked'?'Tài khoản vừa đăng nhập trên thiết bị khác (tối đa 2 điện thoại/iPad + 1 máy tính). Đăng nhập lại nhé.':r.code==='revoked'?'Tài khoản chưa được kích hoạt. Nhắn Zalo Cô Lucy nhé.':'Phiên đăng nhập đã hết hạn, đăng nhập lại nhé.';save();location.reload()}}).catch(()=>{})}
   else{const m=st.msg;delete st.msg;save();gate(m)}}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 })();
