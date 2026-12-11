@@ -488,3 +488,10 @@ html,body,button,.stage,.ctl{touch-action:manipulation}
  .lay-sentp .body.wimg>.pic,.lay-list .body.wimg>.pic,.lay-q3 .body.wimg>.pic{width:46%!important}
 }
 .turn .vi{padding-right:9cqw}
+/* 11/12: lưới 6 thẻ (Thay từ thật nhanh…) — ảnh thấp hơn, chữ to, không bị thu nhỏ cả màn */
+@media (min-aspect-ratio:1/1){
+.grid[style*="--n:6"]{grid-template-columns:repeat(3,1fr);gap:1.2cqw}
+.grid[style*="--n:6"] .cardx .pic,.lay-grp .grid[style*="--n:6"] .cardx .pic{aspect-ratio:3.3/1;object-position:center 30%}
+.grid[style*="--n:6"] .cardx .cv{font-size:1.9cqw!important}
+.grid[style*="--n:6"] .cardx .en,.grid[style*="--n:6"] .cardx.long .en,.grid.g-long[style*="--n:6"] .cardx .en{font-size:2.4cqw!important;white-space:normal;line-height:1.15}
+.grid[style*="--n:6"] .cardx .en .ipa,.grid[style*="--n:6"] .cardx .en .ip{font-size:1.4cqw!important}}
