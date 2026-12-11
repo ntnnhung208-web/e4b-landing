@@ -196,3 +196,7 @@ window.addEventListener('resize',()=>setTimeout(fit,50));
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}});
 window.BG={cdi,go,steps:i=>SC[i].steps.map(s=>Object.keys(s).filter(x=>x!=='say').join('+')),n:SC.length,ring,data:D};
 })();
+;(function(){/*__shrink: chữ dài tự thu nhỏ cho vừa khung*/
+function shrink(){const st=document.getElementById('stage');if(!st)return;st.querySelectorAll('.cardx .en,.cardx .cv,.turn .en,.turn .vi,.big .e,.chip b').forEach(el=>{el.style.removeProperty('font-size');let s=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>el.clientWidth+1&&n<9){s*=.92;el.style.setProperty('font-size',s+'px','important');n++}})}
+let T=0;const q=()=>{clearTimeout(T);T=setTimeout(shrink,80)};
+new MutationObserver(q).observe(document.getElementById('stage'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',()=>setTimeout(shrink,300));setTimeout(shrink,300)})();
