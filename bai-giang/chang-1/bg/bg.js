@@ -198,5 +198,5 @@ window.BG={cdi,go,steps:i=>SC[i].steps.map(s=>Object.keys(s).filter(x=>x!=='say'
 })();
 ;(function(){/*__shrink: chữ dài tự thu nhỏ cho vừa khung*/
 function shrink(){const st=document.getElementById('stage');if(!st)return;st.querySelectorAll('.cardx .en,.cardx .cv,.turn .en,.turn .vi,.big .e,.chip b').forEach(el=>{el.style.removeProperty('font-size');let s=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>el.clientWidth+1&&n<9){s*=.92;el.style.setProperty('font-size',s+'px','important');n++}})}
-let T=0;const q=()=>{clearTimeout(T);T=setTimeout(shrink,80)};
+let T=0;const q=()=>{clearTimeout(T);T=setTimeout(()=>{dispatchEvent(new Event('resize'))},120)};document.getElementById('stage').addEventListener('load',q,true);
 new MutationObserver(q).observe(document.getElementById('stage'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',()=>setTimeout(shrink,300));setTimeout(shrink,300)})();
