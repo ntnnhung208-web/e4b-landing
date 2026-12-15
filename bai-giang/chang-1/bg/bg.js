@@ -1,8 +1,9 @@
+function EU(p){const B=window.BG_DATA||{};if(!B.plain)return E4B.url(p);return Promise.resolve(/^https?:/.test(p)?p:(B.media||'')+p)}
 /* E4B · web bài giảng (flow mới). Cần window.BG_DATA. Chế độ: mặc định (học viên) · #kich-ban (kịch bản quay) · ?rec (quay màn hình) */
 (function(){
 const D=window.BG_DATA,$=s=>document.querySelector(s);
 /* ảnh bài giảng đã mã hóa: giải mã sau khi đăng nhập */
-function encImgs(root){(root||document).querySelectorAll('img[data-enc]').forEach(im=>{const p=im.dataset.enc;im.removeAttribute('data-enc');E4B.url(p).then(u=>{im.src=u}).catch(()=>{im.parentNode&&im.parentNode.classList.add('noimg');im.remove()})})}
+function encImgs(root){(root||document).querySelectorAll('img[data-enc]').forEach(im=>{const p=im.dataset.enc;im.removeAttribute('data-enc');EU(p).then(u=>{im.src=u}).catch(()=>{im.parentNode&&im.parentNode.classList.add('noimg');im.remove()})})}
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(nd=>{if(nd.nodeType===1){if(nd.matches&&nd.matches('img[data-enc]'))encImgs(nd.parentNode);else encImgs(nd)}}))).observe(document.documentElement,{childList:true,subtree:true});
 
 const REC=/[?&]rec/.test(location.search);
@@ -10,7 +11,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const slug=t=>{let s=t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return s};
 const au=new Audio();au.preload='auto';
 function src(t,v){const k=D.audio[t];return k?D.aud+k+'_'+v+'.mp3':null}
-function play(t,v){return new Promise(r=>{if(REC)return r();const s=t==='dialog'?D.aud+'dialog.mp3':src(t,v||'f');if(!s)return r();au.pause();E4B.url(s).then(u=>{au.src=u;au.onended=r;au.onerror=r;au.play().catch(r)}).catch(r)})}
+function play(t,v){return new Promise(r=>{if(REC)return r();const s=t==='dialog'?D.aud+'dialog.mp3':src(t,v||'f');if(!s)return r();au.pause();EU(s).then(u=>{au.src=u;au.onended=r;au.onerror=r;au.play().catch(r)}).catch(r)})}
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(i*7+3)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function scramble(en){const w=en.replace(/[.?!]$/,'').split(' ');let o=sh(w);if(o.join(' ')===w.join(' '))o=w.slice().reverse();return o}
 const roleName=k=>(D.roles[k]||[k])[0], roleV=k=>(D.roles[k]||[0,'f'])[1];
@@ -90,7 +91,7 @@ function build(S,si){
 }
 const SC=D.screens.map(build);window.__SC=SC;
 /* tải trước toàn bộ ảnh của bài để chuyển màn không bị trễ */
-const PRE={};[...new Set(D.screens.map(S=>S.img).filter(Boolean))].forEach((k,i)=>{const im=new Image();im.decoding='async';if(i>3)im.loading='eager';PRE[k]=im;E4B.url('img/'+k+'.jpg').then(u=>{im.src=u;im.decode&&im.decode().catch(()=>{})}).catch(()=>{})});
+const PRE={};[...new Set(D.screens.map(S=>S.img).filter(Boolean))].forEach((k,i)=>{const im=new Image();im.decoding='async';if(i>3)im.loading='eager';PRE[k]=im;EU('img/'+k+'.jpg').then(u=>{im.src=u;im.decode&&im.decode().catch(()=>{})}).catch(()=>{})});
 
 /* ---------- player ---------- */
 let si=0,k=0,auto=false,timer=null,run=0;
