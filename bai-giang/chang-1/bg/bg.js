@@ -127,7 +127,7 @@ async function step(){
   if(st.cd){await countdown(st.cd[0],st.cd[1],my);if(my!==run)return}
   if(auto&&my===run)setTimeout(()=>{if(my===run&&auto)step()},450);
 }
-function cdi(kind,c){stage.querySelectorAll('.cdi').forEach(x=>x.remove());if(!kind)return;const t=stage.querySelector('.say.cur .bub, .pend');if(!t||kind!=='turn')return;const b=document.createElement('span');b.className='cdi';b.innerHTML=`<b>${c}</b> ĐẾN LƯỢT BẠN`;t.prepend(b)}
+function cdi(kind,c){stage.querySelectorAll('.cdi').forEach(x=>x.remove());return;const t=stage.querySelector('.say.cur .bub, .pend');if(!t||kind!=='turn')return;const b=document.createElement('span');b.className='cdi';b.innerHTML=`<b>${c}</b> ĐẾN LƯỢT BẠN`;t.prepend(b)}
 function countdown(kind,n,my){return new Promise(r=>{let c=n;ring(kind,c);cdi(kind,c);clearInterval(timer);timer=setInterval(()=>{if(my!==run){clearInterval(timer);return r()}c--;if(c<=0){clearInterval(timer);ring(null);cdi(null);const lg=stage.querySelector('.logo');if(lg)lg.style.visibility='';r()}else{ring(kind,c);cdi(kind,c)}},1000)})}
 function next(){stop();if(D.static){if(si<SC.length-1){si++;k=0;render()}return}step()}
 function prev(){stop();if(D.static){if(si>0){si--;k=0;render()}return}if(k>0){k=Math.max(0,k-1);render()}else if(si>0){si--;k=SC[si].steps.length;render()}}
@@ -200,4 +200,4 @@ window.BG={cdi,go,steps:i=>SC[i].steps.map(s=>Object.keys(s).filter(x=>x!=='say'
 ;(function(){/*__shrink: chữ dài tự thu nhỏ cho vừa khung*/
 function shrink(){const st=document.getElementById('stage');if(!st)return;st.querySelectorAll('.cardx .en,.cardx .cv,.turn .en,.turn .vi,.big .e,.chip b').forEach(el=>{el.style.removeProperty('font-size');let s=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>el.clientWidth+1&&n<9){s*=.92;el.style.setProperty('font-size',s+'px','important');n++}})}
 let T=0;const q=()=>{clearTimeout(T);T=setTimeout(()=>{dispatchEvent(new Event('resize'))},120)};document.getElementById('stage').addEventListener('load',q,true);
-new MutationObserver(q).observe(document.getElementById('stage'),{childList:true});addEventListener('resize',()=>setTimeout(shrink,300));setTimeout(shrink,300)})();
+new MutationObserver(q).observe(document.getElementById('stage'),{childList:true});new MutationObserver(()=>{const c=document.querySelector('#stage .col');if(c&&(c.scrollHeight>c.clientHeight+2))q()}).observe(document.getElementById('stage'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',()=>setTimeout(shrink,300));setTimeout(shrink,300)})();
