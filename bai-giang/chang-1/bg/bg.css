@@ -510,3 +510,8 @@ html,body,button,.stage,.ctl{touch-action:manipulation}
 @media (max-aspect-ratio:1/1){.lay-flash .cardx .cv{font-size:5.2cqw!important}.lay-flash .cardx .en{font-size:5.8cqw!important}.lay-flash .cardx .en .ipa,.lay-flash .cardx .en .ip{font-size:3.4cqw!important}}
 .pill.num{width:4.4cqw;height:4.4cqw;min-width:0;padding:0!important;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:2.6cqw;letter-spacing:0;flex:none}
 @media (max-aspect-ratio:1/1){.pill.num{width:9cqw;height:9cqw;font-size:5.4cqw}}
+/* 16/12: logo cố định 1 chỗ, to hơn (góc trên phải), nhãn ĐẾN LƯỢT BẠN nằm bên trái logo */
+.sc .hd{padding-right:9.5cqw!important;position:static}
+.sc .hd .logo,.sc .logo{position:absolute!important;top:1.8cqw!important;right:2cqw!important;left:auto!important;width:7.6cqw!important;height:7.6cqw!important;margin:0!important;z-index:6}
+.ring{right:11cqw!important}
+@media (max-aspect-ratio:1/1){.sc .hd{padding-right:17cqw!important}.sc .hd .logo,.sc .logo{width:14cqw!important;height:14cqw!important;top:2.6cqw!important;right:2.6cqw!important}.ring{right:3cqw!important}}
