@@ -21,11 +21,11 @@ const css=`#e4bg{position:fixed;inset:0;z-index:2147483000;background:radial-gra
 #e4bg button.go{width:100%;font:800 18px 'Be Vietnam Pro',sans-serif;color:#fff;background:linear-gradient(#ff9d3d,#ff7a00);border:0;border-radius:999px;padding:12px;cursor:pointer;box-shadow:0 5px 0 #b85400;margin-top:6px}
 #e4bg button.go:disabled{opacity:.6}#e4bg .or{margin:14px 0 4px;font-size:14px;color:#9a8cc0}#e4bg .msg{min-height:22px;font-size:15px;color:#e8336d;margin-top:8px}#e4bg .msg a{color:#2e86de}
 #e4bg .gbtn{display:flex;justify-content:center;margin:10px 0 2px}#e4bg .lg{font-weight:900;font-size:22px;color:#ff7a00;letter-spacing:.5px}#e4bg .lnk{background:none;border:0;color:#7c4dcc;font:600 15px 'Be Vietnam Pro';cursor:pointer;margin-top:8px}
-#e4bwm{position:fixed;inset:0;pointer-events:none;z-index:2147482000;overflow:hidden;opacity:.045}#e4bwm div{position:absolute;white-space:nowrap;font:600 15px system-ui,sans-serif;color:#000;transform:rotate(-24deg)}`;
+#e4bwm{position:fixed;left:10px;bottom:6px;pointer-events:none;z-index:2147482000;opacity:.32}#e4bwm div{white-space:nowrap;font:500 11px system-ui,sans-serif;color:#5b3fd6}`;
 function el(h){const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
 const KIND=(navigator.maxTouchPoints>1&&/Mobi|Android|iPhone|iPad|Macintosh/.test(navigator.userAgent))?'m':'pc';
 function mark(email){let w=document.getElementById('e4bwm');if(w)w.remove();w=el('<div id="e4bwm"></div>');
-  for(let y=0;y<5;y++)for(let x=-1;x<3;x++){const d=document.createElement('div');d.textContent=email;d.style.left=(x*42+(y%2)*21+6)+'%';d.style.top=(y*21+6)+'%';w.appendChild(d)}document.body.appendChild(w)}
+  {const d=document.createElement('div');d.textContent=email;w.appendChild(d)}document.body.appendChild(w)}
 function done(r){st.token=r.token||st.token;st.email=r.email;st.name=r.name;st.key=r.key;save();if(!keyP)setKey(r.key);mark(r.email);const g=document.getElementById('e4bg');if(g)g.remove();okRes(r)}
 function gate(msg){let g=document.getElementById('e4bg');if(g)g.remove();
   g=el(`<div id="e4bg"><div class="bx"><div class="lg">Cô Lucy E4B</div><h2>Đăng nhập để vào học</h2><p>Dùng đúng Gmail đã đăng ký khóa học</p>
