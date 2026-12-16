@@ -3,7 +3,7 @@ function EU(p){const B=window.BG_DATA||{};if(!B.plain)return E4B.url(p);return P
 (function(){
 const D=window.BG_DATA,$=s=>document.querySelector(s);
 /* ảnh bài giảng đã mã hóa: giải mã sau khi đăng nhập */
-function encImgs(root){(root||document).querySelectorAll('img[data-enc]').forEach(im=>{const p=im.dataset.enc;im.removeAttribute('data-enc');EU(p).then(u=>{im.src=u}).catch(()=>{im.parentNode&&im.parentNode.classList.add('noimg');im.remove()})})}
+function encImgs(root){(root||document).querySelectorAll('img[data-enc],video[data-enc]').forEach(im=>{const p=im.dataset.enc;im.removeAttribute('data-enc');EU(p).then(u=>{im.src=u}).catch(()=>{im.parentNode&&im.parentNode.classList.add('noimg');im.remove()})})}
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(nd=>{if(nd.nodeType===1){if(nd.matches&&nd.matches('img[data-enc]'))encImgs(nd.parentNode);else encImgs(nd)}}))).observe(document.documentElement,{childList:true,subtree:true});
 
 const REC=/[?&]rec/.test(location.search);
@@ -67,13 +67,14 @@ function build(S,si){
       steps.push({on:[e],cur:e,say:[b[2]],v:roleV(r)});lastByEn[b[2]]=e;continue}
     if(t==='dub'){
       h+=`<div class="say it A" id="${e}" data-en="${esc(b[1])}" data-v="f"><div class="av A">BẠN</div><div class="bub"><div class="en hid">${SEN(b[1])}${IP(b[1])}</div><div class="vi hid">${esc(b[2])}</div></div></div>`;
-      steps.push({on:[e],cur:e,cd:['turn',6]});steps.push({dubrev:e});continue}
+      steps.push({on:[e],cur:e,cd:['turn',(b[3]&&b[3].t)||6]});steps.push({dubrev:e});continue}
     if(t==='q3'){
       h+=`<div class="q3 it" id="${e}">${b[1].map((q,i)=>`<div><div class="qq">${i+1}. ${esc(q[0])}</div><div class="oo">${q[1].map((o,j)=>`<span class="${j===q[2]?'ok':''}">${String.fromCharCode(97+j)}. ${esc(o)}</span>`).join('')}</div></div>`).join('')}</div>`;
       steps.push({on:[e]});els.q3=e;continue}
     if(t==='listen'){h+=`<div class="listen it" id="${e}" data-say="dialog" title="Bấm để nghe"><span class="lplay">▶</span><div class="wave"><i></i><i></i><i></i><i></i></div>Bấm nghe hội thoại</div>`;steps.push({on:[e],say:['dialog']});continue}
     if(t==='reveal'){steps.push({ans:els.q3});continue}
-    if(t==='frame'){h+=`<div class="frame it" id="${e}">${b[1].map(x=>`<div>${esc(x)}${D.ipa&&D.ipa[x]?`<span class="ipa">${esc(D.ipa[x])}</span>`:''}</div>`).join('')}</div>`;steps.push({on:[e],cd:['turn',20]});continue}
+    if(t==='frame'){h+=`<div class="frame it" id="${e}">${b[1].map(x=>`<div>${esc(x)}${D.ipa&&D.ipa[x]?`<span class="ipa">${esc(D.ipa[x])}</span>`:''}</div>`).join('')}</div>`;steps.push({on:[e],cd:['turn',b[2]||20]});continue}
+    if(t==='video'){h+=`<div class="vid it" id="${e}"><video data-enc="${esc(b[1])}" controls playsinline preload="metadata"></video></div>`;steps.push({on:[e]});continue}
     if(t==='link'){h+=`<a class="linkbtn it" id="${e}" href="${esc(D.practice)}">Làm bài tập trên web thực hành →</a>`;steps.push({on:[e]});continue}
   }
   // swap grid (thay từ nhanh)

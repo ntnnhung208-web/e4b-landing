@@ -515,3 +515,5 @@ html,body,button,.stage,.ctl{touch-action:manipulation}
 .sc .hd .logo,.sc .logo{position:absolute!important;top:1.8cqw!important;right:2cqw!important;left:auto!important;width:7.6cqw!important;height:7.6cqw!important;margin:0!important;z-index:6}
 .ring{right:11cqw!important}
 @media (max-aspect-ratio:1/1){.sc .hd{padding-right:17cqw!important}.sc .hd .logo,.sc .logo{width:14cqw!important;height:14cqw!important;top:2.6cqw!important;right:2.6cqw!important}.ring{right:3cqw!important}}
+
+.vid{width:100%;display:flex;justify-content:center}.vid video{width:100%;max-width:150cqh;max-height:70cqh;aspect-ratio:16/9;border-radius:2cqw;background:#000;box-shadow:0 1cqw 3cqw rgba(0,0,0,.25)}
