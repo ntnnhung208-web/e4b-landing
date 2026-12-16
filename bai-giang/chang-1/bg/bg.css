@@ -495,3 +495,10 @@ html,body,button,.stage,.ctl{touch-action:manipulation}
 .grid[style*="--n:6"] .cardx .cv{font-size:1.9cqw!important}
 .grid[style*="--n:6"] .cardx .en,.grid[style*="--n:6"] .cardx.long .en,.grid.g-long[style*="--n:6"] .cardx .en{font-size:2.4cqw!important;white-space:normal;line-height:1.15}
 .grid[style*="--n:6"] .cardx .en .ipa,.grid[style*="--n:6"] .cardx .en .ip{font-size:1.4cqw!important}}
+/* 16/12: DỊCH NHANH PHẢN XẠ — chữ thật to */
+.lay-flash .col{gap:1.4cqw}
+.lay-flash .turn{padding:.9cqw 1.8cqw}
+.lay-flash .turn .vi{font-size:2.9cqw!important;color:#3d2a6b;font-weight:800}
+.lay-flash .turn .en{font-size:3.4cqw!important}
+.lay-flash .turn .en .ipa{font-size:1.7cqw!important}
+@media (max-aspect-ratio:1/1){.lay-flash .turn .vi{font-size:6.4cqw!important}.lay-flash .turn .en{font-size:7cqw!important}.lay-flash .turn .en .ipa{font-size:3.6cqw!important}}
