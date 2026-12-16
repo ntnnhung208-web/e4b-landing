@@ -86,7 +86,7 @@ function build(S,si){
   if(grid.length)h=h.replace('%%GRID%%',`<div class="grid${grid.some(g=>g.includes(' long"'))?' g-long':''}" style="--n:${grid.length}">${grid.join('')}</div>`);
   const img=S.img&&!['sec'].includes(S.lay);
   const body=`<div class="body ${img?'wimg':''}"><div class="col">${h}</div>${img?PIC(S.img,'Ảnh minh họa'):''}</div>`;
-  const html=`<div class="sc"><div class="hd"><span class="pill">${esc(S.k)}</span><span class="ttl">${esc(S.t)}</span><img class="logo" src="${D.logo}" alt="" onerror="this.remove()"></div>${body}</div><div class="ring" hidden><span class="lb"></span><span class="n"></span></div><div class="prog"></div>`;
+  const html=`<div class="sc"><div class="hd">${/^\d+$/.test(S.k)?'<span class="pill num">'+S.k+'</span>':'<span class="pill">'+esc(S.k)+'</span>'}<span class="ttl">${esc(S.t)}</span><img class="logo" src="${D.logo}" alt="" onerror="this.remove()"></div>${body}</div><div class="ring" hidden><span class="lb"></span><span class="n"></span></div><div class="prog"></div>`;
   return {html,steps};
 }
 const SC=D.screens.map(build);window.__SC=SC;

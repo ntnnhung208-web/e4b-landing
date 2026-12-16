@@ -508,3 +508,5 @@ html,body,button,.stage,.ctl{touch-action:manipulation}
 .lay-flash .cardx .en{font-size:2.6cqw!important;white-space:normal;line-height:1.15}
 .lay-flash .cardx .en .ipa,.lay-flash .cardx .en .ip{font-size:1.4cqw!important}
 @media (max-aspect-ratio:1/1){.lay-flash .cardx .cv{font-size:5.2cqw!important}.lay-flash .cardx .en{font-size:5.8cqw!important}.lay-flash .cardx .en .ipa,.lay-flash .cardx .en .ip{font-size:3.4cqw!important}}
+.pill.num{width:4.4cqw;height:4.4cqw;min-width:0;padding:0!important;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:2.6cqw;letter-spacing:0;flex:none}
+@media (max-aspect-ratio:1/1){.pill.num{width:9cqw;height:9cqw;font-size:5.4cqw}}
