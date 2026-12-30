@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head>
+<head><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/favicon-180.png">
 <script src="config.js"></script>
 <script>(function(){var of=window.fetch.bind(window);window.fetch=function(u,o){try{var m=typeof u==='string'&&u.match(/^\/api\/([a-z\-]+)/);if(m&&window.E4B_API){var b={};try{b=JSON.parse((o&&o.body)||'{}')}catch(e){}b.action=m[1];return of(window.E4B_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b),keepalive:!!(o&&o.keepalive),redirect:'follow'}).then(function(r){return r.json().then(function(j){return new Response(JSON.stringify(j),{status:j&&j.ok===false?400:200,headers:{'Content-Type':'application/json'}})})})}}catch(e){}return of(u,o)}})();</script>
 
